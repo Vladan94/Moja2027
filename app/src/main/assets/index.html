@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moja 2027</title>
+<meta name="claude:search" content="Lična aplikacija za 2027. godinu: obaveze za čekiranje sa podsetnicima, dugoročni i kratkoročni ciljevi sa podciljevima, godišnji cilj zarade, troškovi po kategorijama, mesečni računi i zajednička kućna kasa. Plavo-narandžasti mobilni izgled sa donjim menijem, kao planer ili budžet aplikacija.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0e1520);--card:light-dark(#fff,#172131);--ink:light-dark(#101826,#e8edf5);--mut:light-dark(#5b6678,#93a0b4);--line:light-dark(#e1e6ee,#263246);--blue:light-dark(#1f5fae,#5d9be8);--bl:light-dark(#e4eefa,#1a2c45);--or:light-dark(#d9622b,#f08a55);--ol:light-dark(#fbeadf,#3a2417);--red:light-dark(#b8322a,#f07b72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1{font-size:32px;line-height:1.05;margin:0}h2{font-size:15px;font-weight:500;color:var(--mut);margin:22px 0 8px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;cursor:pointer}
+button.p{background:var(--blue);color:#fff;border:0}button.o{background:var(--or);color:#fff;border:0}
+input,select{min-height:44px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:560px;margin:0 auto;padding:18px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.hero{background:var(--blue);color:#fff;border:0}.hero .m{color:#d6e4f7}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+.row+.row{border-top:1px solid var(--line)}.hero .row+.row{border-color:#ffffff33}
+.m{color:var(--mut);font-size:14px}.big{font-size:28px;font-weight:700;line-height:1.1}
+.bar{height:8px;border-radius:4px;background:var(--bl);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--or)}
+.hero .bar{background:#ffffff33}
+.ck{width:28px;height:28px;min-height:28px;padding:0;border-radius:8px;border:2px solid var(--mut);background:none;flex:none;color:#fff;font-size:16px;line-height:1}
+.ck.on{background:var(--blue);border-color:var(--blue)}
+.done{text-decoration:line-through;color:var(--mut)}
+.x{border:0;background:none;color:var(--mut);min-height:36px;padding:0 6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--ol);color:var(--or);white-space:nowrap}
+.tag.b{background:var(--bl);color:var(--blue)}.late{color:var(--red)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lt{display:flex;gap:10px;align-items:center;flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;background:none;font-size:13px;color:var(--mut);min-height:60px}
+nav button.on{color:var(--blue);font-weight:700}
+.fab{position:fixed;right:18px;bottom:80px;width:58px;height:58px;border-radius:29px;font-size:30px;padding:0}
+.sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet form{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px 24px;max-height:90vh;overflow:auto}
+.sheet label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:38px;font-size:14px}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cb{display:flex;gap:10px;align-items:center;margin-top:14px}.cb input{width:22px;min-height:22px}
+.sub{padding-left:38px}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+.st{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+</style>
+<main id="app"><h1>Moja 2027</h1><p class="m">Učitavam…</p></main>
+<nav id="nav"><button data-tab="pocetna" class="on">Početna</button><button data-tab="obaveze">Obaveze</button><button data-tab="ciljevi">Ciljevi</button><button data-tab="novac">Novac</button></nav>
+<div id="sheet"></div>
+<script id="st" type="application/json">{"v":1,"ts":0,"goal":1200000,"sources":["Render Art","Fudbal","Ostalo"],"cats":["Hrana","Gorivo","Kafa i izlasci","Kuća","Računi","Ostalo"],"bills":[{"id":"b1","t":"Struja"},{"id":"b2","t":"Telefon"},{"id":"b3","t":"Komunalije"}],"tasks":[],"goals":[{"id":"g1","t":"Sređivanje kuće","type":"dug","subs":[{"id":"s1","t":"Stepenište","done":false},{"id":"s2","t":"Dnevni boravak","done":false},{"id":"s3","t":"Izolacija krova","done":false}]}],"tx":[]}</script>
+<script>
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('sr-RS');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const MES=['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
+const DAN=['Nedelja','Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota'];
+const hd=s=>{const d=parse(s);return d.getDate()+'. '+MES[d.getMonth()]};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const LS='moja2027';
+let S=JSON.parse($('#st').textContent),tab='pocetna',art=null,timer=null,status='';
+try{const l=JSON.parse(localStorage.getItem(LS));if(l&&l.ts>S.ts)S=l}catch(e){}
+const AND=window.Android;
+try{if(AND){const l=JSON.parse(AND.load()||'null');if(l&&l.ts>=S.ts)S=l}}catch(e){}
+if(['obaveze','ciljevi','novac'].includes(location.hash.slice(1)))tab=location.hash.slice(1);
+
+function save(){
+  S.ts=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  render();
+  if(AND){try{AND.save(JSON.stringify(S));AND.schedule(JSON.stringify(rems()))}catch(e){}return}
+  if(!art)return;
+  clearTimeout(timer);status='Čuvam…';
+  timer=setTimeout(async()=>{
+    const json=JSON.stringify(S).replace(/</g,'\\u003c');
+    const html=SRC.replace(/(<script id="st" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+    try{await art.publish(html)}catch(e){status='Nije sačuvano na nalogu, ostaje u ovom pregledaču';render()}
+  },2500);
+}
+
+const mon=(d=today())=>d.slice(0,7);
+const yr=()=>String(new Date().getFullYear());
+const inc=p=>S.tx.filter(t=>t.k==='in'&&t.d.startsWith(p)).reduce((a,t)=>a+t.a,0);
+const outOwn=p=>S.tx.filter(t=>((t.k==='out'&&!t.kasa)||(t.k==='dep'&&t.who==='Ja'))&&t.d.startsWith(p)).reduce((a,t)=>a+t.a,0);
+const kasa=()=>S.tx.reduce((a,t)=>t.k==='dep'?a+t.a:(t.k==='out'&&t.kasa?a-t.a:a),0);
+const subCost=(g,s)=>S.tx.filter(t=>t.k==='out'&&t.g===g&&(!s||t.s===s)).reduce((a,t)=>a+t.a,0);
+const billTx=(b,m)=>S.tx.find(t=>t.bill===b&&t.month===m);
+
+function next(d,rep){const x=parse(d);
+  if(rep==='d')x.setDate(x.getDate()+1);if(rep==='w')x.setDate(x.getDate()+7);
+  if(rep==='m')x.setMonth(x.getMonth()+1);if(rep==='y')x.setFullYear(x.getFullYear()+1);return ymd(x)}
+function rems(){const out=[];for(const t of S.tasks){if(t.done||!t.rem||!t.date)continue;const[h,mi]=(t.time||'09:00').split(':').map(Number);const at=parse(t.date);at.setHours(h,mi,0,0);
+  out.push({id:t.id,title:t.t,text:'Danas: '+(t.time||''),at:at.getTime()});if(t.pre>0){const b=new Date(at);b.setDate(b.getDate()-t.pre);out.push({id:t.id+'p',title:t.t,text:'Rok za '+t.pre+(t.pre==1?' dan':' dana')+' ('+hd(t.date)+')',at:b.getTime()})}}
+  return out.filter(r=>r.at>Date.now())}
+const REP={n:'Ne ponavlja se',d:'Svaki dan',w:'Svake nedelje',m:'Svakog meseca',y:'Svake godine'};
+
+function taskRow(t){
+  const late=t.date&&t.date<today()&&!t.done;
+  return `<div class="row"><div class="lt"><button class="ck ${t.done?'on':''}" data-act="tick" data-id="${t.id}" aria-label="Čekiraj">${t.done?'✓':''}</button><div><div class="${t.done?'done':''}">${esc(t.t)}</div>${t.date?`<div class="m ${late?'late':''}">${hd(t.date)}${t.time?', '+esc(t.time):''}${t.rem?' · podsetnik':''}${t.rep!=='n'?' · '+REP[t.rep].toLowerCase():''}</div>`:''}</div></div>${t.kind==='nav'?'<span class="tag b">navika</span>':''}<button class="x" data-act="deltask" data-id="${t.id}" aria-label="Obriši">✕</button></div>`}
+
+function pocetna(){
+  const d=new Date(),y=inc(yr()),m=mon(),ti=inc(m),to=outOwn(m);
+  const todays=S.tasks.filter(t=>!t.done&&(!t.date||t.date<=today()));
+  const lim=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+30));
+  const soon=S.tasks.filter(t=>!t.done&&t.date&&t.date>today()&&t.date<=lim).sort((a,b)=>a.date<b.date?-1:1);
+  const paid=S.bills.filter(b=>billTx(b.id,m)).length;
+  return `<p class="m" style="margin:0">${DAN[d.getDay()]}, ${d.getDate()}. ${MES[d.getMonth()]}</p><h1>Moja ${yr()}</h1>
+  <div class="card hero" style="margin-top:16px"><div class="m">Godišnja zarada</div><div class="big">${fmt(y)} <span style="font-size:15px;font-weight:400">/ ${fmt(S.goal)} din</span></div>
+  <div class="bar"><i style="width:${Math.min(100,y/S.goal*100)}%"></i></div><div class="m">Još ${fmt(Math.max(0,S.goal-y))} din do cilja</div></div>
+  <div class="g2"><div class="card"><div class="m">Ovaj mesec ostaje</div><div class="big" style="font-size:22px">${fmt(ti-to)}</div><div class="m">+${fmt(ti)} / −${fmt(to)}</div></div>
+  <div class="card"><div class="m">Kućna kasa</div><div class="big" style="font-size:22px">${fmt(kasa())}</div><div class="m">Računi: ${paid} od ${S.bills.length} plaćeno</div></div></div>
+  <h2>Danas</h2><div class="card">${todays.length?todays.map(taskRow).join(''):'<div class="empty">Sve je odrađeno za danas.</div>'}</div>
+  <h2>Uskoro (30 dana)</h2><div class="card">${soon.length?soon.map(taskRow).join(''):'<div class="empty">Nema obaveza u narednih 30 dana.</div>'}</div>
+  <div class="g2"><button class="p" data-act="addtask">Nova obaveza</button>${AND?'<button data-act="voice">Glasovni unos</button>':''}</div>`}
+
+function obaveze(){
+  const open=S.tasks.filter(t=>!t.done).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1),done=S.tasks.filter(t=>t.done);
+  return `<h1>Obaveze</h1><p class="m">Obaveze i navike. Ponavljajuće se same pomere na sledeći datum kad ih čekiraš.</p>
+  <button class="p" style="width:100%;margin:6px 0 4px" data-act="addtask">Nova obaveza</button>
+  <h2>Za uraditi</h2><div class="card">${open.length?open.map(taskRow).join(''):'<div class="empty">Dodaj prvu obavezu.</div>'}</div>
+  ${done.length?`<h2>Završeno</h2><div class="card">${done.slice(-15).reverse().map(taskRow).join('')}</div>`:''}`}
+
+function ciljevi(){
+  const sec=(ty,nm)=>{const gs=S.goals.filter(g=>g.type===ty);
+    return `<h2>${nm}</h2>${gs.length?gs.map(g=>{const n=g.subs.length,dn=g.subs.filter(s=>s.done).length,c=subCost(g.id);
+    return `<div class="card"><div class="row" style="padding-top:0"><div class="lt"><button class="ck ${g.done?'on':''}" data-act="tickgoal" data-id="${g.id}" aria-label="Čekiraj cilj">${g.done?'✓':''}</button><div style="font-weight:700;font-size:18px" class="${g.done?'done':''}">${esc(g.t)}</div></div><button class="x" data-act="delgoal" data-id="${g.id}" aria-label="Obriši cilj">✕</button></div>
+    ${n?`<div class="m">${dn} od ${n} završeno${c?' · potrošeno '+fmt(c)+' din':''}</div><div class="bar"><i style="width:${dn/n*100}%"></i></div>`:c?`<div class="m">Potrošeno ${fmt(c)} din</div>`:''}
+    ${g.subs.map(s=>{const sc=subCost(g.id,s.id);return `<div class="row"><div class="lt"><button class="ck ${s.done?'on':''}" data-act="ticksub" data-g="${g.id}" data-id="${s.id}" aria-label="Čekiraj">${s.done?'✓':''}</button><span class="${s.done?'done':''}">${esc(s.t)}</span></div>${sc?`<span>${fmt(sc)}</span>`:''}<button class="x" data-act="delsub" data-g="${g.id}" data-id="${s.id}" aria-label="Obriši">✕</button></div>`}).join('')}
+    <div class="g2" style="margin-top:8px"><button data-act="addsub" data-id="${g.id}">+ Podcilj</button><button data-act="addout" data-g="${g.id}">+ Trošak</button></div></div>`}).join(''):'<div class="empty">Još nema ciljeva.</div>'}`};
+  return `<h1>Ciljevi</h1>${sec('dug','Dugoročni')}${sec('krat','Kratkoročni')}<button class="p" style="width:100%;margin-top:10px" data-act="addgoal">Novi cilj</button>`}
+
+function novac(){
+  const m=mon(),y=yr(),byS=S.sources.map(s=>[s,S.tx.filter(t=>t.k==='in'&&t.src===s&&t.d.startsWith(y)).reduce((a,t)=>a+t.a,0)]).filter(x=>x[1]);
+  const byC=S.cats.map(c=>[c,S.tx.filter(t=>t.k==='out'&&t.cat===c&&t.d.startsWith(m)).reduce((a,t)=>a+t.a,0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const mx=Math.max(1,...byC.map(x=>x[1]));
+  const recent=[...S.tx].sort((a,b)=>a.d<b.d?1:-1).slice(0,25);
+  const gname=t=>{const g=S.goals.find(g=>g.id===t.g);if(!g)return'';const s=g.subs.find(s=>s.id===t.s);return' · '+g.t+(s?' / '+s.t:'')};
+  return `<h1>Novac</h1>
+  <div class="card hero" style="margin-top:16px"><div class="row" style="padding-top:0"><span class="m">Godišnji cilj zarade</span><button class="x" style="color:#fff" data-act="setgoal">Izmeni</button></div><div class="big">${fmt(inc(y))} <span style="font-size:15px;font-weight:400">/ ${fmt(S.goal)}</span></div><div class="bar"><i style="width:${Math.min(100,inc(y)/S.goal*100)}%"></i></div>
+  ${byS.map(([s,a])=>`<div class="row"><span>${esc(s)}</span><span>${fmt(a)}</span></div>`).join('')}</div>
+  <div class="g2"><button class="p" data-act="addin">+ Prihod</button><button class="o" data-act="addout">− Trošak</button></div>
+  <h2>Mesečni računi · ${MES[new Date().getMonth()]}</h2><div class="card">${S.bills.map(b=>{const t=billTx(b.id,m);return `<div class="row"><div class="lt"><button class="ck ${t?'on':''}" data-act="paybill" data-id="${b.id}" aria-label="Plaćeno">${t?'✓':''}</button><span>${esc(b.t)}</span></div><span class="${t?'':'tag'}">${t?fmt(t.a)+' din':'upiši iznos'}</span></div>`}).join('')}
+  <div class="g2" style="margin-top:8px"><button data-act="addbill">+ Račun</button><button data-act="delbill">− Ukloni račun</button></div></div>
+  <h2>Kućna kasa</h2><div class="card"><div class="big">${fmt(kasa())} din</div><div class="m">Uplate: Ja ${fmt(S.tx.filter(t=>t.k==='dep'&&t.who==='Ja').reduce((a,t)=>a+t.a,0))} · Verenica ${fmt(S.tx.filter(t=>t.k==='dep'&&t.who==='Verenica').reduce((a,t)=>a+t.a,0))}</div>
+  <div class="g2" style="margin-top:10px"><button data-act="adddep">+ Uplata</button><button data-act="addout" data-kasa="1">Isplata iz kase</button></div></div>
+  <h2>Troškovi po kategorijama · ${MES[new Date().getMonth()]}</h2><div class="card">${byC.length?byC.map(([c,a])=>`<div style="padding:6px 0"><div class="row" style="padding:0"><span>${esc(c)}</span><span>${fmt(a)}</span></div><div class="bar" style="margin:4px 0"><i style="width:${a/mx*100}%;background:var(--blue)"></i></div></div>`).join(''):'<div class="empty">Nema troškova ovog meseca.</div>'}</div>
+  <h2>Rezervna kopija</h2><div class="card"><div class="m">Za prenos podataka između web verzije i telefona.</div><div class="g2" style="margin-top:10px"><button data-act="export">Kopiraj podatke</button><button data-act="import">Uvezi podatke</button></div></div>
+  <h2>Poslednji unosi</h2><div class="card">${recent.length?recent.map(t=>`<div class="row"><div><div>${t.k==='in'?esc(t.src):t.k==='dep'?'Uplata u kasu · '+esc(t.who):esc(t.cat)}${t.note?' · '+esc(t.note):''}</div><div class="m">${hd(t.d)}${t.kasa?' · iz kase':''}${esc(gname(t))}</div></div><span style="white-space:nowrap;color:${t.k==='in'?'var(--blue)':t.k==='dep'?'var(--mut)':'var(--or)'}">${t.k==='in'?'+':t.k==='dep'?'→':'−'}${fmt(t.a)}</span><button class="x" data-act="deltx" data-id="${t.id}" aria-label="Obriši">✕</button></div>`).join(''):'<div class="empty">Još nema unosa.</div>'}</div>`}
+
+function render(){
+  $('#app').innerHTML=({pocetna,obaveze,ciljevi,novac})[tab]()+(status?`<p class="st">${esc(status)}</p>`:'')+'<div style="height:20px"></div>';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(!$('#fab')){const f=document.createElement('button');f.id='fab';f.className='o fab';f.textContent='+';f.setAttribute('aria-label','Brzi trošak');f.dataset.act='addout';document.body.append(f)}
+}
+
+function sheet(title,body,onSave){
+  $('#sheet').innerHTML=`<div class="sheet"><form><div class="row" style="padding-top:0"><h1 style="font-size:24px">${title}</h1><button type="button" class="x" data-close aria-label="Zatvori">✕</button></div>${body}<div class="m" id="err" style="color:var(--red)"></div><button class="p" style="width:100%;margin-top:16px">Sačuvaj</button></form></div>`;
+  const f=$('#sheet form');
+  f.querySelectorAll('.seg').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();sg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sg.dataset.v=b.dataset.v;sg.dispatchEvent(new Event('change',{bubbles:true}))}));
+  $('#sheet .sheet').addEventListener('click',e=>{if(e.target.classList.contains('sheet')||e.target.closest('[data-close]'))close()});
+  f.addEventListener('submit',e=>{e.preventDefault();const v=k=>{const el=f.querySelector(`[name=${k}]`);return el?(el.classList.contains('seg')?el.dataset.v:el.type==='checkbox'?el.checked:el.value.trim()):''};
+    const err=onSave(v);if(err){$('#err').textContent=err;return}close();save()});
+  const first=f.querySelector('input');if(first)first.focus();
+}
+const close=()=>$('#sheet').innerHTML='';
+const seg=(name,opts,val)=>`<div class="seg" name="${name}" data-v="${esc(val)}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" class="${v===val?'on':''}">${esc(l)}</button>`).join('')}</div>`;
+const amt=()=>`<label>Iznos (din)</label><input name="a" type="number" inputmode="decimal" min="0" step="any" placeholder="2000">`;
+const dateIn=(n='d',v=today())=>`<label>Datum</label><input name="${n}" type="date" value="${v}">`;
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return n>0?n:0};
+
+const ACT={
+  tick(b){const t=S.tasks.find(x=>x.id===b.dataset.id);if(!t)return;
+    if(!t.done&&t.rep!=='n'&&t.date){t.date=next(t.date,t.rep);t.last=today()}else t.done=!t.done;save()},
+  deltask(b){S.tasks=S.tasks.filter(x=>x.id!==b.dataset.id);save()},
+  addtask(){sheet('Nova obaveza',`<label>Naziv</label><input name="t" placeholder="Platiti porez">
+    <label>Vrsta</label>${seg('kind',[['ob','Obaveza'],['nav','Navika']],'ob')}
+    <label>Datum (ne mora)</label><input name="date" type="date"><label>Sat</label><input name="time" type="time" value="09:00">
+    <label>Ponavljanje</label><select name="rep">${Object.entries(REP).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select>
+    <div class="cb"><input type="checkbox" name="rem" id="rem"><label for="rem" style="margin:0">Podseti me obaveštenjem</label></div>
+    <label>Ranije upozorenje</label><select name="pre"><option value="0">Bez ranijeg</option><option value="1">1 dan pre</option><option value="3">3 dana pre</option><option value="7">7 dana pre</option></select>`,
+    v=>{if(!v('t'))return'Upiši naziv obaveze.';if(v('rep')!=='n'&&!v('date'))return'Za ponavljanje izaberi datum.';
+      S.tasks.push({id:uid(),t:v('t'),kind:v('kind'),date:v('date'),time:v('date')?v('time'):'',rep:v('rep'),rem:v('rem'),pre:+v('pre')||0,done:false})})},
+  addgoal(){sheet('Novi cilj',`<label>Naziv</label><input name="t" placeholder="100 pretplatnika do marta"><label>Vrsta</label>${seg('type',[['dug','Dugoročni'],['krat','Kratkoročni']],'dug')}`,
+    v=>{if(!v('t'))return'Upiši naziv cilja.';S.goals.push({id:uid(),t:v('t'),type:v('type'),subs:[]})})},
+  tickgoal(b){const g=S.goals.find(x=>x.id===b.dataset.id);g.done=!g.done;save()},
+  delgoal(b){const g=S.goals.find(x=>x.id===b.dataset.id);if(b.dataset.sure){S.goals=S.goals.filter(x=>x!==g);save()}else{b.dataset.sure=1;b.textContent='Obriši?';b.style.color='var(--red)'}},
+  addsub(b){sheet('Novi podcilj',`<label>Naziv</label><input name="t" placeholder="Kupatilo">`,v=>{if(!v('t'))return'Upiši naziv.';S.goals.find(g=>g.id===b.dataset.id).subs.push({id:uid(),t:v('t'),done:false})})},
+  ticksub(b){const s=S.goals.find(g=>g.id===b.dataset.g).subs.find(s=>s.id===b.dataset.id);s.done=!s.done;save()},
+  delsub(b){const g=S.goals.find(g=>g.id===b.dataset.g);g.subs=g.subs.filter(s=>s.id!==b.dataset.id);save()},
+  addin(){sheet('Prihod',amt()+`<label>Izvor</label>${seg('src',S.sources.map(s=>[s,s]),S.sources[0])}<label>Opis (ne mora)</label><input name="note">`+dateIn(),
+    v=>{const a=num(v('a'));if(!a)return'Upiši iznos.';S.tx.push({id:uid(),k:'in',a,src:v('src'),note:v('note'),d:v('d')||today()})})},
+  addout(b){const g0=b.dataset.g||'',kasa0=!!b.dataset.kasa;
+    const opts=[['','Bez projekta'],...S.goals.flatMap(g=>[[g.id+'|',g.t],...g.subs.map(s=>[g.id+'|'+s.id,'   '+g.t+' / '+s.t])])];
+    sheet(kasa0?'Isplata iz kase':'Trošak',amt()+`<label>Kategorija</label>${seg('cat',S.cats.map(c=>[c,c]),g0||kasa0?'Kuća':S.cats[0])}
+    <label>Projekat (ne mora)</label><select name="p">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===g0+'|'?'selected':''}>${esc(l)}</option>`).join('')}</select>
+    <label>Opis (ne mora)</label><input name="note" placeholder="Laminat"><div class="cb"><input type="checkbox" name="kasa" id="kz" ${kasa0?'checked':''}><label for="kz" style="margin:0">Plaćeno iz kućne kase</label></div>`+dateIn(),
+    v=>{const a=num(v('a'));if(!a)return'Upiši iznos.';const[g,s]=(v('p')||'|').split('|');
+      S.tx.push({id:uid(),k:'out',a,cat:v('cat'),g:g||'',s:s||'',note:v('note'),kasa:v('kasa'),d:v('d')||today()})})},
+  adddep(){sheet('Uplata u kasu',amt()+`<label>Ko je dodao</label>${seg('who',[['Ja','Ja'],['Verenica','Verenica']],'Ja')}`+dateIn(),
+    v=>{const a=num(v('a'));if(!a)return'Upiši iznos.';S.tx.push({id:uid(),k:'dep',a,who:v('who'),d:v('d')||today()})})},
+  deltx(b){S.tx=S.tx.filter(t=>t.id!==b.dataset.id);save()},
+  paybill(b){const m=mon(),t=billTx(b.dataset.id,m);if(t){S.tx=S.tx.filter(x=>x!==t);save();return}
+    const bill=S.bills.find(x=>x.id===b.dataset.id);
+    sheet(esc(bill.t)+' · '+MES[new Date().getMonth()],amt()+`<div class="cb"><input type="checkbox" name="kasa" id="kz2"><label for="kz2" style="margin:0">Plaćeno iz kućne kase</label></div>`,
+      v=>{const a=num(v('a'));if(!a)return'Upiši iznos.';S.tx.push({id:uid(),k:'out',a,cat:'Računi',note:bill.t,bill:bill.id,month:m,kasa:v('kasa'),d:today()})})},
+  addbill(){sheet('Novi mesečni račun',`<label>Naziv</label><input name="t" placeholder="Internet">`,v=>{if(!v('t'))return'Upiši naziv.';S.bills.push({id:uid(),t:v('t')})})},
+  delbill(){sheet('Ukloni račun',`<label>Koji račun</label><select name="b">${S.bills.map(b=>`<option value="${b.id}">${esc(b.t)}</option>`).join('')}</select>`,v=>{S.bills=S.bills.filter(b=>b.id!==v('b'))})},
+  export(){const j=JSON.stringify(S);(AND?Promise.resolve(AND.copy(j)):navigator.clipboard.writeText(j)).then(()=>{status='Podaci kopirani. Nalepi ih u drugoj verziji pod Uvezi podatke.';render()}).catch(()=>{sheet('Kopiraj ručno',`<textarea style="width:100%;height:160px;font-size:12px">${esc(j)}</textarea>`,()=>{})})},
+  import(){sheet('Uvezi podatke',`<label>Nalepi kopirane podatke</label><textarea name="j" style="width:100%;height:160px;font-size:13px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px"></textarea><p class="m">Ovo zamenjuje sve trenutne podatke.</p>`,
+    v=>{try{const n=JSON.parse(v('j'));if(!n||!Array.isArray(n.tx)||!Array.isArray(n.tasks))return'Ovo nisu ispravni podaci.';S=n}catch(e){return'Ovo nisu ispravni podaci.'}})},
+  voice(){AND&&AND.listen()},
+  setgoal(){sheet('Godišnji cilj zarade',`<label>Iznos (din)</label><input name="a" type="number" inputmode="decimal" value="${S.goal}">`,v=>{const a=num(v('a'));if(!a)return'Upiši iznos.';S.goal=a})},
+};
+
+document.addEventListener('click',e=>{
+  const n=e.target.closest('nav button');if(n){tab=n.dataset.tab;history.replaceState(null,'','#'+tab);render();scrollTo(0,0);return}
+  const b=e.target.closest('[data-act]');if(b&&!b.closest('#sheet')&&ACT[b.dataset.act])ACT[b.dataset.act](b);
+});
+window.onBack=()=>{if($('#sheet').innerHTML){close();return true}if(tab!=='pocetna'){tab='pocetna';render();return true}return false};
+const KW=[['Gorivo',/goriv|benzin|pumpa|dizel/],['Hrana',/hran|market|prodavnic|pekar|namirn|ručak|rucak/],['Kafa i izlasci',/kaf|izlaz|kafan|piće|pice|restoran|pivo/],['Kuća',/laminat|gips|boj|plafon|krov|stepeni|kuć|kuc|dnevn|materijal/],['Računi',/struj|telefon|komunal|račun|racun|internet/]];
+window.onVoice=txt=>{const t=String(txt).toLowerCase();let a=0;const nm=t.replace(/(\d)[.\s](?=\d{3})/g,'$1').match(/\d+([.,]\d+)?/);if(nm)a=parseFloat(nm[0].replace(',','.'));
+  if(/hiljad/.test(t)&&a&&a<1000)a*=1000;
+  const fill=(act,vals)=>{ACT[act]({dataset:{}});const f=$('#sheet form');if(!f)return;for(const[k,v]of Object.entries(vals)){const el=f.querySelector(`[name=${k}]`);if(!el)continue;if(el.classList.contains('seg')){const b=el.querySelector(`[data-v="${v}"]`);if(b)b.click()}else el.value=v}};
+  if(/podseti|obavez|treba da|moram/.test(t)){fill('addtask',{t:txt});return}
+  if(/zarad|prihod|plat[au]|uplat(il|io) (mi|su)/.test(t)){fill('addin',{a:a||'',src:S.sources.find(s=>t.includes(s.toLowerCase().split(' ')[0]))||S.sources[0],note:''});return}
+  if(/kas[aiu]/.test(t)&&/uplat|dodal|dodao|stavi/.test(t)){fill('adddep',{a:a||'',who:/veren/.test(t)?'Verenica':'Ja'});return}
+  const c=(KW.find(([,r])=>r.test(t))||['Ostalo'])[0];fill('addout',{a:a||'',cat:c,note:txt.replace(/\d+([.,]\d+)?/g,'').replace(/\s+/g,' ').trim().slice(0,40)})};
+render();
+if(!AND)window.claude?.use?.('artifact').then(a=>{art=a;if(!a){status='Podaci se čuvaju samo u ovom pregledaču';render()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
